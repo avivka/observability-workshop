@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import config from "../config/config";
 
+
 export class EmailService {
     private transporter;
 
@@ -23,7 +24,10 @@ export class EmailService {
             subject: subject,
             html: content,
         };
-
+        let appInsights = require('applicationinsights');
+        appInsights.setup("InstrumentationKey=e08d609a-dcb9-432a-8a78-1230f5dc7221;IngestionEndpoint=https://israelcentral-0.in.applicationinsights.azure.com/;LiveEndpoint=https://israelcentral.livediagnostics.monitor.azure.com/;ApplicationId=7ce0f465-bd37-4934-ba99-3e90e1a31fd5").start();
+        appInsights.start();
+        
         try {
             const info = await this.transporter.sendMail(mailOptions);
             console.log("Email sent: %s", info.messageId);
